@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# rolls.dev
 
-## Getting Started
+An **AWS cloud engineering** tutorial platform inspired by [boot.dev](https://www.boot.dev), built with **Next.js**. One path from zero to job-ready—with **Rollie**, the rolls.dev mascot, by your side.
 
-First, run the development server:
+## Features
+
+- **Landing page** — Hero, value props, mascot section, stats, curriculum preview, FAQ, and CTA
+- **AWS Cloud Engineering course** — Single curriculum: fundamentals, IAM, EC2, Lambda, S3, EBS, VPC
+- **Interactive lessons** — Markdown content + code exercises (run in browser) with Rollie hints
+- **Pricing** — Free tier, Pro ($29/mo), Annual ($249/yr) with 30-day guarantee
+- **Supporting pages** — About, For Teams, For Schools, Help, Contact, Community, Blog, Privacy, Terms, Login
+- **Rollie mascot** — Consistent SVG mascot across the platform
+- **Dark theme** — Slate/amber palette, responsive layout
+
+## Mascot: Rollie
+
+**Rollie** is a friendly bread-roll character who loves the cloud. Three variants:
+
+- **`full`** — Full body with laptop (hero, feature sections)
+- **`head`** — Head only (avatars, hints)
+- **`icon`** — Minimal icon (logo, favicon)
+
+Use `<Rollie />` from `@/components/mascot/Rollie` with `variant` and `size` props.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Description |
+|------|-------------|
+| `/` | Home |
+| `/courses` | AWS Cloud Engineering curriculum overview |
+| `/courses/[lessonId]` | Lesson page (e.g. `/courses/intro`, `/courses/s3-basics`) |
+| `/demo` | Demo CTA → first lesson |
+| `/pricing` | Pricing (Free, Pro, Annual) |
+| `/about` | About rolls.dev |
+| `/for-teams` | Team pricing and benefits |
+| `/for-schools` | School/education pricing |
+| `/help` | Help FAQ |
+| `/contact` | Contact form |
+| `/community` | Discord + Twitter |
+| `/blog` | Blog index |
+| `/blog/[slug]` | Blog post |
+| `/privacy` | Privacy policy |
+| `/terms` | Terms of service |
+| `/login` | Sign in / Sign up |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/` — App Router (all pages above)
+- `src/components/layout/` — Header, Footer
+- `src/components/home/` — Hero, ValueProps, MascotSection, Stats, Courses, FAQ, CTA
+- `src/components/tutorial/` — CodeEditor, ExerciseRunner, LessonViewer
+- `src/components/mascot/Rollie.tsx` — Mascot SVG
+- `src/data/courses/aws.ts` — AWS course content (chapters, lessons, exercises)
 
-## Deploy on Vercel
+## Tech stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 16** (App Router)
+- **React 19**
+- **Tailwind CSS 4**
+- **TypeScript**
+- **react-markdown** — Lesson content
